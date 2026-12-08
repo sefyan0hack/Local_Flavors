@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Flavors - Order Online</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark"></span>Local Flavors</a>
+      <nav class="nav">
+        <a class="nav-link active" href="/">Order</a>
+        <a class="nav-link" href="/kitchen.html">Kitchen</a>
+        <a class="nav-link" href="/analytics.html">AI Forecast</a>
+      </nav>
+      <div class="service-strip" id="service-strip"></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Distributed ordering platform</p>
+        <h1>Seven services, one seamless ordering experience</h1>
+        <p class="lede">Catalog, inventory, payments and kitchen work together in real time. Every order is orchestrated by a saga: if a step fails, stock is released and payment is reversed automatically.</p>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="stat-card"><div class="stat-value">-</div><div class="stat-label">Dishes on menu</div></div>
+        <div class="stat-card"><div class="stat-value">-</div><div class="stat-label">Orders recorded</div></div>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="catalog">
+        <div class="section-head">
+          <h2>Partner restaurants</h2>
+          <div class="tabs" id="restaurant-tabs"></div>
+        </div>
+        <p class="restaurant-meta" id="restaurant-meta"></p>
+        <div class="dish-grid" id="dish-grid">
+          <p class="skeleton">Loading catalog...</p>
+        </div>
+      </div>
+
+      <aside class="cart">
+        <h2>Your order</h2>
+        <label class="field">
+          <span>Customer name</span>
+          <input id="customer-name" type="text" maxlength="60" placeholder="e.g. Alex Morgan" autocomplete="off">
+        </label>
+        <div class="cart-lines" id="cart-lines">
+          <p class="empty">Select a dish to get started.</p>
+        </div>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="subtotal">0.00 MAD</dd></div>
+          <div><dt>Delivery</dt><dd id="delivery">15.00 MAD</dd></div>
+          <div class="grand"><dt>Total</dt><dd id="total">15.00 MAD</dd></div>
+        </dl>
+        <button id="submit-order" class="button" disabled>Place order</button>
+        <div id="order-result" class="result" hidden></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="shell site-foot">
+    <span>Order management system - Python, FastAPI, Docker Compose</span>
+    <span>All services share one unified SQLite database.</span>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/order.js"></script>
+</body>
+</html>
