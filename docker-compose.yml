@@ -1,0 +1,106 @@
+name: saveurs-locales
+
+x-service: &service
+  restart: unless-stopped
+  environment: &common-env
+    DATA_DIR: /app/data
+    SQLITE_FILE: saveurs.db
+    CATALOG_URL: http://catalog:8001
+    ORDERS_URL: http://orders:8002
+    PAYMENTS_URL: http://payments:8003
+    INVENTORY_URL: http://inventory:8004
+    KITCHEN_URL: http://kitchen:8005
+    PREDICTION_URL: http://prediction:8006
+  volumes:
+    - saveurs-data:/app/data
+
+services:
+  catalog:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: catalog
+    environment:
+      <<: *common-env
+      PORT: "8001"
+
+  orders:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: orders
+    environment:
+      <<: *common-env
+      PORT: "8002"
+    depends_on:
+      - catalog
+      - inventory
+      - payments
+      - kitchen
+      - prediction
+
+  payments:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: payments
+    environment:
+      <<: *common-env
+      PORT: "8003"
+      PAYMENT_DECLINE_RATE: "0"
+
+  inventory:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: inventory
+    environment:
+      <<: *common-env
+      PORT: "8004"
+
+  kitchen:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: kitchen
+    environment:
+      <<: *common-env
+      PORT: "8005"
+
+  prediction:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: prediction
+    environment:
+      <<: *common-env
+      PORT: "8006"
+
+  gateway:
+    <<: *service
+    build:
+      context: .
+      args:
+        SERVICE: gateway
+    environment:
+      <<: *common-env
+      PORT: "8000"
+      FRONTEND_DIR: /app/frontend
+    ports:
+      - "127.0.0.1:8090:8000"
+    depends_on:
+      - catalog
+      - orders
+      - payments
+      - inventory
+      - kitchen
+      - prediction
+
+volumes:
+  saveurs-data:
