@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Flavors - AI Forecast</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark"></span>Local Flavors</a>
+      <nav class="nav">
+        <a class="nav-link" href="/">Order</a>
+        <a class="nav-link" href="/kitchen.html">Kitchen</a>
+        <a class="nav-link active" href="/analytics.html">AI Forecast</a>
+      </nav>
+      <div class="service-strip" id="service-strip"></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">AI forecasting service</p>
+        <h1>Demand and production dashboard</h1>
+        <p>Forecasts are built only from confirmed customer orders. The model learns hourly demand per dish and estimates how much the kitchen should prepare next.</p>
+      </div>
+      <div class="toolbar">
+        <label class="field inline">
+          <span>Horizon</span>
+          <select id="horizon">
+            <option value="3">3 hours</option>
+            <option value="6" selected>6 hours</option>
+            <option value="9">9 hours</option>
+            <option value="12">12 hours</option>
+          </select>
+        </label>
+        <button class="button ghost" id="export" type="button">Export CSV</button>
+        <button class="button" id="refresh" type="button">Refresh</button>
+        <label class="switch"><input type="checkbox" id="auto-refresh" checked> Auto refresh</label>
+      </div>
+    </section>
+
+    <section class="status-banner info" id="status-banner">
+      <span class="status-dot"></span>
+      <div>
+        <strong>Connecting to the forecast service</strong>
+        <p>Loading the latest real-order forecast.</p>
+      </div>
+    </section>
+
+    <section class="metrics" id="analytics-metrics">
+      <div class="metric"><div class="value">-</div><div class="label">Forecast portions</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Dishes tracked</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Model coverage</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Mean absolute error</div></div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Hourly demand forecast</h2>
+        <p class="card-sub" id="hourly-caption">Total forecast across all dishes for the selected horizon.</p>
+        <div class="chart" id="hourly-chart"><p class="skeleton">Loading forecast...</p></div>
+      </article>
+      <article class="card">
+        <h2>Real order history</h2>
+        <p class="card-sub">Total portions ordered per day from confirmed orders.</p>
+        <div class="chart" id="history-chart"><p class="skeleton">Loading history...</p></div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Production plan</h2>
+        <p class="card-sub" id="plan-caption">Estimated quantities for the selected horizon.</p>
+        <table class="data" id="production-table">
+          <thead>
+            <tr>
+              <th>Dish</th>
+              <th class="num">Forecast</th>
+              <th class="num">Share</th>
+              <th>Method</th>
+              <th class="num">Error</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </article>
+      <article class="card">
+        <h2>Model insight</h2>
+        <p class="card-sub">Live status of the forecasting pipeline.</p>
+        <div class="model-grid">
+          <div class="model-item"><span>Status</span><strong id="model-status">-</strong></div>
+          <div class="model-item"><span>Algorithm</span><strong id="model-algorithm">-</strong></div>
+          <div class="model-item"><span>Training samples</span><strong id="model-samples">-</strong></div>
+          <div class="model-item"><span>R2 quality</span><strong id="model-r2">-</strong></div>
+          <div class="model-item"><span>Modeled dishes</span><strong id="model-dishes">-</strong></div>
+          <div class="model-item"><span>Profile dishes</span><strong id="model-profiles">-</strong></div>
+        </div>
+        <div class="feature-list" id="model-features"></div>
+        <p class="insight-note" id="model-updated">Waiting for the first forecast.</p>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2>Stock watch</h2>
+        <p class="card-sub">Ingredients with the lowest available quantity.</p>
+        <div class="stock-list" id="stock-list"><p class="skeleton">Loading stock...</p></div>
+      </article>
+      <article class="card">
+        <h2>How forecasts are produced</h2>
+        <p class="card-sub">No simulated or hardcoded demand is used.</p>
+        <ul class="notes">
+          <li>Every confirmed order becomes a real demand observation.</li>
+          <li>A per-dish hourly profile covers the cold start.</li>
+          <li>Gradient boosting activates after 48 hours of real history per dish.</li>
+          <li>New orders mark the forecast as stale and the next refresh retrains it.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell site-foot">
+    <span>Real-order forecasting with an hourly profile fallback.</span>
+    <span id="model-foot">Forecast service</span>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>
