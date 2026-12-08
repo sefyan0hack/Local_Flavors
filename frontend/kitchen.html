@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Flavors - Kitchen</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark"></span>Local Flavors</a>
+      <nav class="nav">
+        <a class="nav-link" href="/">Order</a>
+        <a class="nav-link active" href="/kitchen.html">Kitchen</a>
+        <a class="nav-link" href="/analytics.html">AI Forecast</a>
+      </nav>
+      <div class="service-strip" id="service-strip"></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-head">
+      <div>
+        <p class="eyebrow">Kitchen service</p>
+        <h1>Preparation queue</h1>
+        <p>Every confirmed order creates a ticket in this service. The kitchen service is independent: it communicates with orders only through the REST API.</p>
+      </div>
+      <button class="button ghost" id="refresh" type="button">Refresh</button>
+    </section>
+
+    <section class="metrics" id="kitchen-metrics">
+      <div class="metric"><div class="value">-</div><div class="label">Waiting</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Preparing</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Ready</div></div>
+      <div class="metric"><div class="value">-</div><div class="label">Served</div></div>
+    </section>
+
+    <section class="board" id="kitchen-board">
+      <p class="skeleton">Loading tickets...</p>
+    </section>
+  </main>
+
+  <footer class="shell site-foot">
+    <span>Auto-refresh every 6 seconds.</span>
+    <span>Statuses: waiting, preparing, ready, served.</span>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/kitchen.js"></script>
+</body>
+</html>
