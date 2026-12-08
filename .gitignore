@@ -1,0 +1,10 @@
+build.log
+build-*.log
+__pycache__/
+*.pyc
+data/
+services/data/
+.venv/
+.env
+.DS_Store
+Thumbs.db

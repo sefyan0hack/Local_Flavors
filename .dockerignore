@@ -1,0 +1,12 @@
+.git
+.gitignore
+data
+services/data
+tests
+scripts
+docs
+README.md
+.cloud-attachments
+.freebuff
+**/__pycache__
+**/*.pyc
